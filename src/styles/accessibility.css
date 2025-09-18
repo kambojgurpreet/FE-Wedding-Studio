@@ -1,0 +1,493 @@
+/* Wedding Studio AI - Accessibility & Mobile Enhancements */
+
+/* ===== FOCUS MANAGEMENT ===== */
+.focus-visible:focus-visible {
+  @apply ring-2 ring-primary-500 ring-offset-2 ring-offset-white outline-none;
+}
+
+.focus-visible:focus:not(:focus-visible) {
+  @apply ring-0 ring-offset-0 outline-none;
+}
+
+/* Enhanced focus indicators for interactive elements */
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="textbox"]:focus-visible,
+[role="combobox"]:focus-visible {
+  @apply ring-2 ring-primary-500 ring-offset-2 outline-none;
+}
+
+/* Link focus indicators */
+a:focus-visible {
+  @apply ring-2 ring-blue-500 ring-offset-2 outline-none;
+}
+
+/* ===== SCREEN READER UTILITIES ===== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sr-only-focusable:focus,
+.sr-only-focusable:active {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* ===== HIGH CONTRAST MODE SUPPORT ===== */
+@media (prefers-contrast: high) {
+  .bg-white { background-color: #ffffff !important; }
+  .bg-black { background-color: #000000 !important; }
+  .text-gray-600 { color: #000000 !important; }
+  .text-gray-700 { color: #000000 !important; }
+  .text-gray-800 { color: #000000 !important; }
+  .border-gray-200 { border-color: #000000 !important; }
+  .border-gray-300 { border-color: #000000 !important; }
+}
+
+/* ===== REDUCED MOTION SUPPORT ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .animate-spin,
+  .animate-ping,
+  .animate-pulse,
+  .animate-bounce,
+  .animate-float {
+    animation: none !important;
+  }
+}
+
+/* ===== DARK MODE SUPPORT ===== */
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  @apply bg-gray-900 text-white;
+}
+
+.dark .bg-white {
+  @apply bg-gray-900;
+}
+
+.dark .bg-gray-50 {
+  @apply bg-gray-800;
+}
+
+.dark .bg-gray-100 {
+  @apply bg-gray-700;
+}
+
+.dark .bg-gray-200 {
+  @apply bg-gray-600;
+}
+
+.dark .text-gray-900 {
+  @apply text-white;
+}
+
+.dark .text-gray-800 {
+  @apply text-gray-100;
+}
+
+.dark .text-gray-700 {
+  @apply text-gray-200;
+}
+
+.dark .text-gray-600 {
+  @apply text-gray-300;
+}
+
+.dark .text-gray-500 {
+  @apply text-gray-400;
+}
+
+.dark .border-gray-200 {
+  @apply border-gray-700;
+}
+
+.dark .border-gray-300 {
+  @apply border-gray-600;
+}
+
+.dark .shadow-lg {
+  @apply shadow-2xl shadow-black/50;
+}
+
+.dark .bg-gradient-to-br {
+  filter: brightness(0.8);
+}
+
+/* Dark mode for form elements */
+.dark input,
+.dark textarea,
+.dark select {
+  @apply bg-gray-800 border-gray-600 text-white;
+}
+
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+  @apply border-primary-400 ring-primary-400;
+}
+
+/* Dark mode for cards and panels */
+.dark .bg-card {
+  @apply bg-gray-800 border-gray-700;
+}
+
+.dark .bg-modal {
+  @apply bg-gray-800;
+}
+
+/* ===== TOUCH-FRIENDLY INTERACTIONS ===== */
+@media (hover: none) and (pointer: coarse) {
+  /* Touch device styles */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  button,
+  [role="button"],
+  .btn {
+    min-height: 44px;
+    padding: 12px 16px;
+  }
+  
+  /* Increase tap targets for mobile */
+  .mobile-tap-target {
+    padding: 16px;
+  }
+  
+  /* Remove hover effects on touch devices */
+  .hover\:bg-gray-50:hover {
+    background-color: inherit;
+  }
+  
+  .hover\:scale-105:hover {
+    transform: none;
+  }
+}
+
+/* ===== MOBILE-OPTIMIZED LAYOUTS ===== */
+@media (max-width: 768px) {
+  /* Mobile-first navigation */
+  .mobile-nav {
+    @apply fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50;
+  }
+  
+  .dark .mobile-nav {
+    @apply bg-gray-900 border-gray-700;
+  }
+  
+  /* Mobile-optimized modals */
+  .mobile-modal {
+    @apply fixed inset-0 z-50 overflow-y-auto;
+  }
+  
+  .mobile-modal .modal-content {
+    @apply min-h-screen w-full rounded-none;
+  }
+  
+  /* Mobile upload interface */
+  .mobile-upload {
+    @apply p-4 border-2 border-dashed border-gray-300 rounded-lg text-center;
+  }
+  
+  .dark .mobile-upload {
+    @apply border-gray-600;
+  }
+  
+  /* Mobile-optimized forms */
+  .mobile-form {
+    @apply space-y-6 p-4;
+  }
+  
+  .mobile-form input,
+  .mobile-form textarea,
+  .mobile-form select {
+    font-size: 16px; /* Prevents zoom on iOS */
+    min-height: 44px;
+  }
+  
+  /* Mobile-friendly grid layouts */
+  .mobile-grid {
+    @apply grid grid-cols-1 gap-4;
+  }
+  
+  /* Mobile video gallery */
+  .mobile-video-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-4;
+  }
+  
+  /* Mobile-optimized cards */
+  .mobile-card {
+    @apply p-4 rounded-lg shadow-md;
+  }
+}
+
+/* ===== KEYBOARD NAVIGATION ===== */
+.keyboard-nav:focus-within {
+  @apply ring-2 ring-primary-500 ring-offset-2;
+}
+
+/* Skip to content link */
+.skip-link {
+  @apply absolute -top-10 left-4 bg-primary-600 text-white px-4 py-2 rounded-md z-50 transition-all duration-200;
+}
+
+.skip-link:focus {
+  @apply top-4;
+}
+
+/* Tab navigation indicators */
+[role="tablist"] {
+  @apply border-b border-gray-200;
+}
+
+.dark [role="tablist"] {
+  @apply border-gray-700;
+}
+
+[role="tab"] {
+  @apply px-4 py-2 border-b-2 border-transparent cursor-pointer transition-colors;
+}
+
+[role="tab"]:hover {
+  @apply text-primary-600;
+}
+
+[role="tab"][aria-selected="true"] {
+  @apply border-primary-600 text-primary-600;
+}
+
+/* ===== LOADING AND STATUS INDICATORS ===== */
+.loading-spinner {
+  @apply inline-block animate-spin rounded-full h-4 w-4 border-b-2 border-current;
+}
+
+.status-indicator {
+  @apply inline-flex items-center px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.status-success {
+  @apply bg-green-100 text-green-800;
+}
+
+.dark .status-success {
+  @apply bg-green-900 text-green-200;
+}
+
+.status-warning {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.dark .status-warning {
+  @apply bg-yellow-900 text-yellow-200;
+}
+
+.status-error {
+  @apply bg-red-100 text-red-800;
+}
+
+.dark .status-error {
+  @apply bg-red-900 text-red-200;
+}
+
+/* ===== GESTURE CONTROLS ===== */
+.swipeable {
+  touch-action: pan-x;
+  user-select: none;
+}
+
+.pinch-zoom {
+  touch-action: pinch-zoom;
+}
+
+/* ===== RESPONSIVE TYPOGRAPHY ===== */
+@media (max-width: 640px) {
+  .responsive-text-xl {
+    @apply text-lg;
+  }
+  
+  .responsive-text-2xl {
+    @apply text-xl;
+  }
+  
+  .responsive-text-3xl {
+    @apply text-2xl;
+  }
+  
+  .responsive-text-4xl {
+    @apply text-3xl;
+  }
+  
+  .responsive-text-5xl {
+    @apply text-4xl;
+  }
+}
+
+/* ===== ACCESSIBLE BUTTONS ===== */
+.btn-primary {
+  @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200;
+  min-height: 44px;
+}
+
+.btn-primary:focus-visible {
+  @apply ring-2 ring-primary-500 ring-offset-2;
+}
+
+.btn-primary:disabled {
+  @apply bg-gray-300 cursor-not-allowed;
+}
+
+.dark .btn-primary:disabled {
+  @apply bg-gray-700;
+}
+
+.btn-secondary {
+  @apply bg-white hover:bg-gray-50 text-gray-900 font-medium py-3 px-6 rounded-lg border border-gray-300 transition-colors duration-200;
+  min-height: 44px;
+}
+
+.dark .btn-secondary {
+  @apply bg-gray-800 hover:bg-gray-700 text-white border-gray-600;
+}
+
+.btn-secondary:focus-visible {
+  @apply ring-2 ring-gray-500 ring-offset-2;
+}
+
+/* ===== ACCESSIBLE FORM ELEMENTS ===== */
+.form-input {
+  @apply block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-primary-500 focus:border-primary-500;
+  min-height: 44px;
+}
+
+.dark .form-input {
+  @apply bg-gray-800 border-gray-600 text-white;
+}
+
+.form-label {
+  @apply block text-sm font-medium text-gray-700 mb-2;
+}
+
+.dark .form-label {
+  @apply text-gray-300;
+}
+
+.form-error {
+  @apply mt-1 text-sm text-red-600;
+}
+
+.dark .form-error {
+  @apply text-red-400;
+}
+
+.form-helper {
+  @apply mt-1 text-sm text-gray-500;
+}
+
+.dark .form-helper {
+  @apply text-gray-400;
+}
+
+/* ===== TOOLTIP ACCESSIBILITY ===== */
+.tooltip {
+  @apply absolute z-10 px-3 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg shadow-sm;
+}
+
+.dark .tooltip {
+  @apply bg-gray-700;
+}
+
+.tooltip[aria-hidden="true"] {
+  @apply invisible opacity-0;
+}
+
+.tooltip[aria-hidden="false"] {
+  @apply visible opacity-100;
+}
+
+/* ===== NOTIFICATION ACCESSIBILITY ===== */
+.notification {
+  @apply fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border;
+}
+
+.notification-success {
+  @apply bg-green-50 border-green-200 text-green-800;
+}
+
+.dark .notification-success {
+  @apply bg-green-900 border-green-700 text-green-200;
+}
+
+.notification-error {
+  @apply bg-red-50 border-red-200 text-red-800;
+}
+
+.dark .notification-error {
+  @apply bg-red-900 border-red-700 text-red-200;
+}
+
+.notification-info {
+  @apply bg-blue-50 border-blue-200 text-blue-800;
+}
+
+.dark .notification-info {
+  @apply bg-blue-900 border-blue-700 text-blue-200;
+}
+
+/* ===== MOBILE BREAKPOINT UTILITIES ===== */
+@media (max-width: 480px) {
+  .xs\:text-sm { font-size: 0.875rem; }
+  .xs\:p-2 { padding: 0.5rem; }
+  .xs\:px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .xs\:py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .xs\:m-2 { margin: 0.5rem; }
+  .xs\:grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .xs\:gap-2 { gap: 0.5rem; }
+  .xs\:space-y-2 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.5rem;
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  
+  body { background: white !important; color: black !important; }
+  .shadow-lg { box-shadow: none !important; }
+  .bg-gradient-to-br { background: white !important; }
+  
+  /* Ensure text is readable in print */
+  .text-gray-500,
+  .text-gray-600 {
+    color: #374151 !important;
+  }
+}
