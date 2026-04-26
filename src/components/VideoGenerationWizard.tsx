@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { getFullImageUrl } from '../utils/imageUtils';
 import {
   Wand2,
   Clock,
@@ -74,7 +75,7 @@ export const VideoGenerationWizard: React.FC<VideoGenerationWizardProps> = ({
 
   const loadPromptSuggestions = async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/v1/videos/prompts/suggestions`);
+      const response = await fetch(`${API_BASE_URL}/videos/prompts/suggestions`);
       if (response.ok) {
         const suggestions = await response.json();
         setSuggestedPrompts(suggestions);
@@ -240,7 +241,7 @@ export const VideoGenerationWizard: React.FC<VideoGenerationWizardProps> = ({
                   onClick={() => toggleImageSelection(asset)}
                 >
                   <img
-                    src={asset.file_url}
+                    src={getFullImageUrl(asset.file_url) || asset.file_url}
                     alt={asset.title}
                     className="w-full h-32 object-cover"
                   />

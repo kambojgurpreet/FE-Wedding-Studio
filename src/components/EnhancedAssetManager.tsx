@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { getFullImageUrl } from '../utils/imageUtils';
 import { 
   Upload, 
   Image, 
@@ -923,7 +924,7 @@ export const EnhancedAssetManager: React.FC<AssetManagerProps> = ({ userId }) =>
         <div className="aspect-video bg-gray-100 flex items-center justify-center">
           {asset.content_type.startsWith('image/') ? (
             <img
-              src={asset.file_url}
+              src={getFullImageUrl(asset.file_url) || asset.file_url}
               alt={asset.title}
               className="w-full h-full object-cover"
               onError={(e) => {
@@ -933,7 +934,7 @@ export const EnhancedAssetManager: React.FC<AssetManagerProps> = ({ userId }) =>
             />
           ) : asset.content_type.startsWith('video/') ? (
             <video
-              src={asset.file_url}
+              src={getFullImageUrl(asset.file_url) || asset.file_url}
               className="w-full h-full object-cover"
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
@@ -975,7 +976,7 @@ export const EnhancedAssetManager: React.FC<AssetManagerProps> = ({ userId }) =>
           </button>
           
           <button
-            onClick={() => window.open(asset.file_url, '_blank')}
+            onClick={() => window.open(getFullImageUrl(asset.file_url) || asset.file_url, '_blank')}
             className="p-2 bg-white/90 backdrop-blur-sm rounded-full shadow-md hover:bg-white hover:scale-110 transition-all duration-300"
             title="Download"
           >

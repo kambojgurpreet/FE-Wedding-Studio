@@ -43,6 +43,7 @@ export const useVideoStatus = (): UseVideoStatusReturn => {
   const reconnectTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const reconnectAttempts = useRef(0);
   const maxReconnectAttempts = 5;
+  const hasConnectedOnce = useRef(false);
   
   const connect = useCallback(() => {
     if (!token) {
@@ -121,7 +122,10 @@ export const useVideoStatus = (): UseVideoStatusReturn => {
   const handleWebSocketMessage = useCallback((message: WebSocketMessage) => {
     switch (message.type) {
       case 'connection_established':
-        toast.success('Connected to real-time updates');
+        if (!hasConnectedOnce.current) {
+          toast.success('Connected to real-time updates');
+          hasConnectedOnce.current = true;
+        }
         break;
 
       case 'status_update':

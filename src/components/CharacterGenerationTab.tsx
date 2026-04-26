@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { getFullImageUrl } from '../utils/imageUtils';
 import { 
   User, 
   Shirt, 
@@ -722,7 +723,7 @@ const CharacterGenerationTab: React.FC = () => {
                     {/* Image Container */}
                     <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 relative overflow-hidden">
                       <img
-                        src={asset.file_url}
+                        src={getFullImageUrl(asset.file_url) || asset.file_url}
                         alt={asset.title}
                         className="w-full h-full object-cover transition-all duration-500 group-hover:scale-110"
                         loading="lazy"
@@ -826,7 +827,7 @@ const CharacterGenerationTab: React.FC = () => {
                     <div className="flex items-center space-x-2">
                       <div className="w-8 h-8 rounded-lg overflow-hidden border border-gray-200">
                         <img 
-                          src={selectedAsset.file_url} 
+                          src={getFullImageUrl(selectedAsset.file_url) || selectedAsset.file_url} 
                           alt={selectedAsset.title}
                           className="w-full h-full object-cover"
                         />
@@ -930,7 +931,7 @@ const CharacterGenerationTab: React.FC = () => {
       <div className="aspect-square bg-gray-100 relative">
         {generation.result_image_url ? (
           <img
-            src={generation.result_image_url}
+            src={getFullImageUrl(generation.result_image_url) || generation.result_image_url}
             alt="Generated Character"
             className="w-full h-full object-cover"
           />
@@ -989,7 +990,7 @@ const CharacterGenerationTab: React.FC = () => {
           {generation.result_image_url && (
             <>
               <button
-                onClick={() => downloadImage(generation.result_image_url!, `character-${generation.generation_id}.png`)}
+                onClick={() => downloadImage(getFullImageUrl(generation.result_image_url!) || generation.result_image_url!, `character-${generation.generation_id}.png`)}
                 className="flex-1 flex items-center justify-center px-3 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors text-sm"
               >
                 <Download className="w-4 h-4 mr-1" />
@@ -1085,7 +1086,7 @@ const CharacterGenerationTab: React.FC = () => {
                 {selectedPersonImage ? (
                   <div className="flex items-center space-x-4">
                     <img
-                      src={selectedPersonImage.file_url}
+                      src={getFullImageUrl(selectedPersonImage.file_url) || selectedPersonImage.file_url}
                       alt="Selected Person"
                       className="w-16 h-16 object-cover rounded-lg"
                     />
@@ -1116,7 +1117,7 @@ const CharacterGenerationTab: React.FC = () => {
                 {selectedCostume ? (
                   <div className="flex items-center space-x-4">
                     <img
-                      src={selectedCostume.file_url}
+                      src={getFullImageUrl(selectedCostume.file_url) || selectedCostume.file_url}
                       alt="Selected Costume"
                       className="w-16 h-16 object-cover rounded-lg"
                     />
@@ -1235,7 +1236,7 @@ const CharacterGenerationTab: React.FC = () => {
                   <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden">
                     {selectedPersonImage ? (
                       <img
-                        src={selectedPersonImage.file_url}
+                        src={getFullImageUrl(selectedPersonImage.file_url) || selectedPersonImage.file_url}
                         alt="Person"
                         className="w-full h-full object-cover"
                       />
@@ -1252,7 +1253,7 @@ const CharacterGenerationTab: React.FC = () => {
                   <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden">
                     {selectedCostume ? (
                       <img
-                        src={selectedCostume.file_url}
+                        src={getFullImageUrl(selectedCostume.file_url) || selectedCostume.file_url}
                         alt="Costume"
                         className="w-full h-full object-cover"
                       />

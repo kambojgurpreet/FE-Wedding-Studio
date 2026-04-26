@@ -10,7 +10,8 @@ import { Loader2, CreditCard, Lock } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 // Load Stripe outside of component to avoid recreating on every render
-const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY!);
+const stripeKey = process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY;
+const stripePromise = stripeKey ? loadStripe(stripeKey) : null;
 
 interface StripePaymentFormProps {
   clientSecret: string;
