@@ -11,7 +11,7 @@ const AuthenticatedLayout: React.FC = () => {
   const { isAuthenticated, isLoading, user } = useAuth();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
     // Use different localStorage keys for user and admin sidebars
-    const storageKey = user?.role === 'admin' ? 'admin-sidebar-collapsed' : 'sidebar-collapsed';
+    const storageKey = user?.role?.toLowerCase() === 'admin' ? 'admin-sidebar-collapsed' : 'sidebar-collapsed';
     const saved = localStorage.getItem(storageKey);
     return saved ? JSON.parse(saved) : false;
   });
@@ -19,25 +19,27 @@ const AuthenticatedLayout: React.FC = () => {
   // Determine if this is an admin user accessing user routes
   const isAdminInUserRoute = user?.role?.toLowerCase() === 'admin';
 
-  // Listen for sidebar state changes
+  // Listen for sidebar toggle events dispatched by the sidebar components
   useEffect(() => {
-    const handleStorageChange = () => {
-      const storageKey = user?.role === 'admin' ? 'admin-sidebar-collapsed' : 'sidebar-collapsed';
-      const saved = localStorage.getItem(storageKey);
-      setSidebarCollapsed(saved ? JSON.parse(saved) : false);
+    const storageKey = isAdminInUserRoute ? 'admin-sidebar-collapsed' : 'sidebar-collapsed';
+    const customEvent = isAdminInUserRoute ? 'admin-sidebar-toggle' : 'user-sidebar-toggle';
+
+    // Sync immediately when user role becomes available
+    const saved = localStorage.getItem(storageKey);
+    setSidebarCollapsed(saved ? JSON.parse(saved) : false);
+
+    const handleToggle = (e: CustomEvent) => setSidebarCollapsed(e.detail);
+    const handleStorage = () => {
+      const val = localStorage.getItem(storageKey);
+      setSidebarCollapsed(val ? JSON.parse(val) : false);
     };
-
-    // Listen for localStorage changes
-    window.addEventListener('storage', handleStorageChange);
-    
-    // Also check periodically for changes (in case of same-tab updates)
-    const interval = setInterval(handleStorageChange, 100);
-
+    window.addEventListener(customEvent, handleToggle as EventListener);
+    window.addEventListener('storage', handleStorage);
     return () => {
-      window.removeEventListener('storage', handleStorageChange);
-      clearInterval(interval);
+      window.removeEventListener(customEvent, handleToggle as EventListener);
+      window.removeEventListener('storage', handleStorage);
     };
-  }, [user?.role]);
+  }, [isAdminInUserRoute]);
 
   if (isLoading) {
     return (
@@ -56,7 +58,7 @@ const AuthenticatedLayout: React.FC = () => {
 
   // Redirect admin users to admin area if they access regular user routes
   // BUT allow access to settings and credits pages for admins
-  if (user?.role === 'admin' && window.location.pathname.startsWith('/app/')) {
+  if (user?.role?.toLowerCase() === 'admin' && window.location.pathname.startsWith('/app/')) {
     const allowedAdminPaths = ['/app/settings', '/app/credits'];
     const currentPath = window.location.pathname;
     
@@ -76,7 +78,9 @@ const AuthenticatedLayout: React.FC = () => {
         {/* Use admin sidebar for admin users */}
         {isAdminInUserRoute ? <AdminSidebar /> : <AuthenticatedSidebar />}
         <main className={`flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto transition-all duration-300 ease-in-out ${
-          sidebarCollapsed ? 'md:ml-20' : 'md:ml-64'
+          sidebarCollapsed
+            ? (isAdminInUserRoute ? 'md:ml-14' : 'md:ml-20')
+            : 'md:ml-64'
         }`}>
           <ScrollToTop />
           <Outlet />

@@ -14,20 +14,16 @@ const AdminLayout: React.FC = () => {
 
   // Listen for sidebar state changes
   useEffect(() => {
-    const handleStorageChange = () => {
+    const handleToggle = (e: CustomEvent) => setSidebarCollapsed(e.detail);
+    const handleStorage = () => {
       const saved = localStorage.getItem('admin-sidebar-collapsed');
       setSidebarCollapsed(saved ? JSON.parse(saved) : false);
     };
-
-    // Listen for localStorage changes
-    window.addEventListener('storage', handleStorageChange);
-    
-    // Also check periodically for changes (in case of same-tab updates)
-    const interval = setInterval(handleStorageChange, 100);
-
+    window.addEventListener('admin-sidebar-toggle', handleToggle as EventListener);
+    window.addEventListener('storage', handleStorage);
     return () => {
-      window.removeEventListener('storage', handleStorageChange);
-      clearInterval(interval);
+      window.removeEventListener('admin-sidebar-toggle', handleToggle as EventListener);
+      window.removeEventListener('storage', handleStorage);
     };
   }, []);
 
@@ -47,7 +43,7 @@ const AdminLayout: React.FC = () => {
   }
 
   // Only allow admin users
-  if (user?.role !== 'admin') {
+  if (user?.role?.toLowerCase() !== 'admin') {
     return <Navigate to="/app/dashboard" replace />;
   }
 

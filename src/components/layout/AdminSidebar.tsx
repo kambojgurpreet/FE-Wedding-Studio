@@ -37,9 +37,10 @@ const AdminSidebar = () => {
     return saved ? JSON.parse(saved) : false;
   });
 
-  // Save collapse state to localStorage
+  // Save collapse state to localStorage and notify layouts in same tab
   useEffect(() => {
     localStorage.setItem('admin-sidebar-collapsed', JSON.stringify(isCollapsed));
+    window.dispatchEvent(new CustomEvent('admin-sidebar-toggle', { detail: isCollapsed }));
   }, [isCollapsed]);
 
   const isActivePath = (path: string) => {

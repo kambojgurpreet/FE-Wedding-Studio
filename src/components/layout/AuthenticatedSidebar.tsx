@@ -35,6 +35,7 @@ const AuthenticatedSidebar = () => {
   // Save collapse state to localStorage
   useEffect(() => {
     localStorage.setItem('sidebar-collapsed', JSON.stringify(isCollapsed));
+    window.dispatchEvent(new CustomEvent('user-sidebar-toggle', { detail: isCollapsed }));
   }, [isCollapsed]);
 
   const isActivePath = (path: string) => {
