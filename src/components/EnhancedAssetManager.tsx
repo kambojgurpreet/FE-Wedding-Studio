@@ -1015,7 +1015,7 @@ export const EnhancedAssetManager: React.FC<AssetManagerProps> = ({ userId }) =>
         <div className="flex-shrink-0">
           {asset.content_type.startsWith('image/') ? (
             <img
-              src={asset.file_url}
+              src={getFullImageUrl(asset.file_url) || asset.file_url}
               alt={asset.title}
               className="w-12 h-12 object-cover rounded"
             />
@@ -1047,7 +1047,7 @@ export const EnhancedAssetManager: React.FC<AssetManagerProps> = ({ userId }) =>
           </button>
           
           <button
-            onClick={() => window.open(asset.file_url, '_blank')}
+            onClick={() => window.open(getFullImageUrl(asset.file_url) || asset.file_url, '_blank')}
             className="p-2 text-gray-600 hover:text-pink-600 hover:bg-white/60 rounded-lg transition-all duration-300"
             title="Download"
           >
@@ -1497,13 +1497,13 @@ export const EnhancedAssetManager: React.FC<AssetManagerProps> = ({ userId }) =>
             <div className="p-4">
               {selectedAsset.content_type.startsWith('image/') ? (
                 <img
-                  src={selectedAsset.file_url}
+                  src={getFullImageUrl(selectedAsset.file_url) || selectedAsset.file_url}
                   alt={selectedAsset.title}
                   className="max-w-full max-h-[60vh] object-contain mx-auto"
                 />
               ) : selectedAsset.content_type.startsWith('video/') ? (
                 <video
-                  src={selectedAsset.file_url}
+                  src={getFullImageUrl(selectedAsset.file_url) || selectedAsset.file_url}
                   controls
                   className="max-w-full max-h-[60vh] mx-auto"
                 />
