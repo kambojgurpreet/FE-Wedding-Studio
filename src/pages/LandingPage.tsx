@@ -136,7 +136,7 @@ const LandingPage = () => {
       duration: "15s",
       style: "Cinematic",
       likes: 1247,
-      videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      videoUrl: "https://cdn.pixabay.com/video/2023/11/20/189952-886671799_large.mp4",
       description: "A breathtaking garden ceremony captured in golden hour light, showcasing the intimate moments between Sarah and Michael as they exchange vows surrounded by blooming roses and fairy lights.",
       tags: ["Garden", "Romantic", "Golden Hour", "Intimate"]
     },
@@ -146,7 +146,7 @@ const LandingPage = () => {
       duration: "10s",
       style: "Cultural",
       likes: 2156,
-      videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+      videoUrl: "https://cdn.pixabay.com/video/2024/05/20/212698_large.mp4",
       description: "Rich cultural traditions come alive in this vibrant Indian wedding ceremony, featuring stunning lehengas, marigold decorations, and sacred rituals that celebrate the union of two families.",
       tags: ["Indian", "Traditional", "Cultural", "Vibrant"]
     },
@@ -156,7 +156,7 @@ const LandingPage = () => {
       duration: "12s",
       style: "Dreamy",
       likes: 1893,
-      videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+      videoUrl: "https://cdn.pixabay.com/video/2021/06/16/77929-564459462_large.mp4",
       description: "Waves gently crash as Emma and James say 'I do' on a pristine beach at sunset, creating a magical backdrop of orange and pink hues that perfectly complement their bohemian beach wedding.",
       tags: ["Beach", "Sunset", "Bohemian", "Ocean"]
     },
@@ -166,7 +166,7 @@ const LandingPage = () => {
       duration: "8s",
       style: "Elegant",
       likes: 1652,
-      videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+      videoUrl: "https://cdn.pixabay.com/video/2015/11/11/1330-147084829_large.mp4",
       description: "Sophisticated elegance fills the grand ballroom as guests celebrate with crystal chandeliers, flowing silk drapes, and a stunning first dance that feels like a scene from a fairytale.",
       tags: ["Ballroom", "Elegant", "Luxury", "Classical"]
     }
