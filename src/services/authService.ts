@@ -69,7 +69,7 @@ export class AuthService {
             
             if (token) {
               console.log('401 error detected, attempting token refresh');
-              const response = await refreshApi.post('/api/v1/auth/refresh-token', {}, {
+              const response = await refreshApi.post('/auth/refresh-token', {}, {
                 headers: { Authorization: `Bearer ${token}` }
               });
               

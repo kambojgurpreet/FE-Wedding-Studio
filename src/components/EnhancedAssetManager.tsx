@@ -231,7 +231,7 @@ export const EnhancedAssetManager: React.FC<AssetManagerProps> = ({ userId }) =>
         duration: video.duration,
         resolution: video.resolution,
         thumbnail: video.thumbnail_url,
-        url: video.video_url ? `http://localhost:8000${video.video_url}` : '',
+        url: getFullImageUrl(video.video_url) || '',
         createdAt: video.created_at,
         status: video.status === 'ready' ? 'completed' : video.status
       }));
